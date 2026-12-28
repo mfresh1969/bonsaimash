@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set pageTitle = metaTitle or (title + " - " + site.name) %}
+  {%- set pageDescription = description or (content | summary) or site.description %}
+  {%- set shareImage = image or "/assets/img/bonsai-tree-trimming-with-scissors.webp" %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  <link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}">
+  {% if noindex %}<meta name="robots" content="noindex">{% else %}<meta name="robots" content="index, follow, max-image-preview:large">{% endif %}
+  <meta property="og:type" content="{{ 'article' if isPost else 'website' }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
+  <meta property="og:image" content="{{ shareImage | absoluteUrl(site.url) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/brand/favicon-150.png" sizes="150x150">
+  <link rel="apple-touch-icon" href="/assets/brand/favicon-300.png">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml">
+  <link rel="stylesheet" href="/assets/css/site.css?v={{ build.version }}">
+  <script src="/assets/js/site.js?v={{ build.version }}" data-fathom="{{ site.fathomId }}" defer></script>
+  {%- if isPost %}
+  <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "BlogPosting", "headline": title, "datePublished": (date | isoDate), "author": { "@type": "Person", "name": author or "Rob Wyborn" }, "image": (shareImage | absoluteUrl(site.url)), "mainEntityOfPage": (page.url | absoluteUrl(site.url)), "publisher": { "@type": "Organization", "name": site.name, "url": site.url } } | dump | replace("<", "\\u003c") | safe }}</script>
+  {%- elif page.url == "/" %}
+  <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "WebSite", "name": site.name, "url": site.url, "description": site.description } | dump | safe }}</script>
+  {%- endif %}
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to main content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Bonsai Mash home">
+        <img class="brand-mark" src="/assets/brand/logo-tree.svg" alt="" width="44" height="44">
+        <img class="brand-word" src="/assets/brand/logo-text.svg" alt="Bonsai Mash" width="286" height="29">
+      </a>
+      <nav class="nav" aria-label="Main menu">
+        {% for item in site.nav %}<a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
+      </nav>
+      <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog" data-menu-open><span></span><span></span></button>
+    </div>
+  </header>
+  <dialog class="menu" id="menu" aria-label="Menu">
+    <button class="menu-close" type="button" aria-label="Close menu" data-menu-close>×</button>
+    <a href="/">Home</a>
+    {% for item in site.nav %}<a href="{{ item.url }}">{{ item.label }}</a>
+    {% endfor %}<a href="/contact/">Contact</a>
+    <a class="small" href="/search/">Search</a>
+    <a class="small" href="/privacy-policy/">Privacy Policy</a>
+    <a class="small" href="/cookie-policy/">Cookie Policy</a>
+  </dialog>
+
+  <main id="content">
+{{ content | safe }}
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="footer-logo">bonsai mash</p>
+      <p class="footer-tag">Small trees. A lifelong fascination.</p>
+      <div class="social">
+        <a href="{{ site.facebook }}" target="_blank" rel="noopener" aria-label="Bonsai Mash on Facebook (opens in a new tab)">{% include "icons/facebook-f.svg" %}</a>
+        <a href="{{ site.instagram }}" target="_blank" rel="noopener" aria-label="Bonsai Mash on Instagram (opens in a new tab)">{% include "icons/instagram.svg" %}</a>
+      </div>
+      <nav class="footer-nav" aria-label="Footer menu">
+        {% for item in site.nav %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor %}
+      </nav>
+      <p class="footer-small">As an Amazon Associate we earn from qualifying purchases. © Bonsai Mash. <a href="/privacy-policy/">Privacy</a> · <a href="/cookie-policy/">Cookies</a> · <a href="/contact/">Contact</a></p>
+    </div>
+  </footer>
+  <nav class="appbar" aria-label="Quick links">
+    <a href="/">{% include "icons/home.svg" %}Home</a>
+    <a href="/category/care/">{% include "icons/water.svg" %}Care</a>
+    <a href="/category/tools/">{% include "icons/tools.svg" %}Tools</a>
+    <a href="/journal/">{% include "icons/journal.svg" %}Journal</a>
+    <a href="/contact/">{% include "icons/more.svg" %}More</a>
+  </nav>
+</body>
+</html>

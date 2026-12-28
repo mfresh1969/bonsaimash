@@ -1,0 +1,5 @@
+<a class="card" href="{{ post.url }}">
+  {% if post.data.image %}<img src="{{ post.data.image | card }}" alt="{{ post.data.imageAlt }}" loading="lazy">{% else %}<span class="card-blank"></span>{% endif %}
+  <p>{{ (post.data.categories or []) | join(", ") }}</p>
+  <h3>{{ post.data.title }}</h3>
+</a>

@@ -1,0 +1,72 @@
+# What you see in Pages CMS (https://app.pagescms.org). Only what is listed here can be edited.
+media:
+  input: src/assets/img
+  output: /assets/img
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+  maxsize: 10MB
+
+settings:
+  config: false
+  content:
+    merge: true # keep settings that aren't shown in the editor
+
+content:
+  - name: posts
+    label: Journal posts
+    icon: News01
+    type: collection
+    path: src/posts
+    filename: "{primary}.md" # the file name is the web address of the post
+    exclude: [posts.11tydata.js]
+    create: { label: New post }
+    operations: { rename: false }
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date, title]
+      search: [title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: draft, label: Draft, type: boolean, default: false, description: "Tick to keep this post off the website." }
+      - { name: date, label: Date, type: date, required: true }
+      - name: categories
+        label: Categories
+        type: select
+        required: true
+        options:
+          multiple: true
+          values:
+            - "Bonsai S.O.S."
+            - "Buying"
+            - "Care"
+            - "Conditions"
+            - "Feeding"
+            - "Hints and Tips"
+            - "Lessons"
+            - "Mindfulness"
+            - "Pests & Diseases"
+            - "Plants"
+            - "Pruning"
+            - "Repotting"
+            - "Soil"
+            - "Temperatures"
+            - "Tools"
+            - "Uncategorised"
+            - "Watering"
+      - { name: image, label: Main picture, type: image }
+      - { name: imageAlt, label: Picture description, type: string, description: "For people who can't see the picture." }
+      - { name: body, label: Post, type: rich-text }
+      - { name: author, label: Author, type: string, default: Rob Wyborn }
+      - { name: description, label: Google description, type: text, description: "Optional. One or two sentences for search results. Left empty, the first paragraph is used." }
+
+  - name: about
+    label: About page photos
+    icon: Image01
+    type: file
+    path: src/_data/about.json
+    format: json
+    fields:
+      - { name: photo, label: Main photo (portrait), type: image }
+      - { name: travels, label: "From our travels (six works best)", type: image, options: { multiple: true } }

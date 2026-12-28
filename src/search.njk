@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+title: Search
+permalink: /search/
+noindex: true
+eleventyExcludeFromCollections: true
+---
+<section class="arch-head wrap">
+  <h1 class="section-title">Search</h1>
+  <form class="signup-row search-form" role="search" action="/search/">
+    <label class="sr" for="q">Search the articles</label>
+    <input type="search" id="q" name="q" placeholder="Search the articles">
+    <button type="submit">Search</button>
+  </form>
+  <p class="post-meta" id="search-count" role="status"></p>
+</section>
+<section class="arch-list wrap">
+  <div class="cards" id="search-results">
+    {% for post in collections.posts %}<div hidden data-text="{{ post.data.title }} {{ (post.data.categories or []) | join(' ') }} {{ post.content | striptags }}">{% include "card.njk" %}</div>
+    {% endfor %}
+  </div>
+</section>

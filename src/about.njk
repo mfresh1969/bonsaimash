@@ -1,0 +1,30 @@
+---
+layout: layouts/base.njk
+title: About
+metaTitle: All about Bonsai
+description: a small but beautiful resource for buying and caring for your Bonsai Tree
+---
+<section class="about-head wrap">
+  <p class="eyebrow">About</p>
+  <h1 class="page-title">Hello, I'm Rob. This is how Bonsai Mash began.</h1>
+</section>
+{# Photos are chosen in Pages CMS (About page photos). Until then the coloured panels show, as on the old site. #}
+<section class="about-main wrap">
+  <div class="about-photo">{% if about.photo %}<img src="{{ about.photo }}" alt="">{% endif %}</div>
+  <div class="prose about-body">
+    <p>When my eldest son and his family set off on their digital nomad adventure, I soon realised that if I wanted to see them and their children, I would have to go to them. It has been a wonderful experience, and a fantastic reason to travel.</p>
+    <p>I have always had an interest in Asian culture. It started with my first girlfriend, then came the food and the music (the Sadistic Mika Band got me started!). Over the years I have come to admire the Zen qualities: the attention to detail, the wonderful art and the unique creativity. My interest in Buddhism has grown stronger too. I won’t claim to have adopted its rules and teachings, but I do like to think of myself as someone with Buddhist tendencies.</p>
+    <p>I have also long been fascinated by the detail of bonsai. Not just the care and nourishment, but the <em>why</em>, a question we rarely get an in-depth answer to. My travels in Thailand and Vietnam over the past four years deepened that interest, and my desire to learn more.</p>
+    <h2>How Bonsai Mash got its name</h2>
+    <p>On a completely different subject, my son asked me to register a domain name for a project that never fully evolved. When it came time to renew it, he didn’t want it, but I thought Bonsai Mash had a nice ring to it, so it felt right to keep it.</p>
+    <p>And here we are. That’s my story. The articles on this site are shaped by what I have seen, read and discussed, and the photos come from my travels and from my daughter-in-law’s.</p>
+  </div>
+</section>
+<section class="about-gallery">
+  <div class="wrap">
+    <h2>From our travels</h2>
+    <div class="about-photos">
+      {% if about.travels and about.travels.length %}{% for p in about.travels %}<div><img src="{{ p | card }}" alt="" loading="lazy"></div>{% endfor %}{% else %}{% for i in range(6) %}<div></div>{% endfor %}{% endif %}
+    </div>
+  </div>
+</section>

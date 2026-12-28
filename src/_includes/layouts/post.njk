@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+isPost: true
+---
+<article>
+  <header class="post-head narrow">
+    {% if categories and categories.length %}<p class="eyebrow">{% for c in categories %}<a href="{{ c | categoryUrl }}">{{ c }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+    <h1 class="page-title">{{ title }}</h1>
+    <p class="post-meta">By {{ author or "Rob Wyborn" }} · {{ date | ukDate }}</p>
+    {% if image %}<img class="post-img" src="{{ image }}" alt="{{ imageAlt }}" fetchpriority="high">{% endif %}
+  </header>
+  <div class="prose post-body narrow">
+{{ content | safe }}
+  </div>
+</article>
+{% include "newsletter.njk" %}

@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.archives
+  size: 1
+  alias: archive
+  addAllPagesToCollections: true
+permalink: "{{ archive.url }}"
+eleventyComputed:
+  title: "{{ archive.name | safe }}"
+  metaTitle: "{{ 'Our journal about Bonsai Trees' if archive.journal else (archive.name + ' - Bonsai Mash') | safe }}{{ ' - page ' + archive.number if archive.number > 1 }}"
+  description: "{{ 'Just articles written from our interest in the wonderful world of Bonsai Trees' if archive.journal else ('Bonsai articles about ' + archive.name + ' from Bonsai Mash.') | safe }}"
+---
+<section class="arch-head wrap"><h1 class="section-title">{{ archive.name }}</h1></section>
+<section class="arch-list wrap">
+  <div class="cards">
+    {% for post in archive.items %}{% include "card.njk" %}{% endfor %}
+  </div>
+  {% if archive.links.length > 1 %}
+  <nav class="pagination" aria-label="Pages">
+    {% if archive.prev %}<a href="{{ archive.prev }}" aria-label="Previous page">←</a>{% endif %}
+    {% for l in archive.links %}{% if l.number == archive.number %}<span aria-current="page">{{ l.number }}</span>{% else %}<a href="{{ l.url }}">{{ l.number }}</a>{% endif %}{% endfor %}
+    {% if archive.next %}<a href="{{ archive.next }}" aria-label="Next page">→</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>

@@ -1,0 +1,18 @@
+{
+  "name": "Bonsai Mash",
+  "url": "https://bonsaimash.com",
+  "lang": "en-GB",
+  "description": "Bonsai Mash is a small but beautiful resource for people with an interest in Bonsai Trees and the art of caring for them",
+  "fathomId": "FJGGODBL",
+  "newsletterAction": "https://47cdfc72.sibforms.com/serve/MUIFAMAt6LgAa2Stq65CRMCekZnHKgdb3uzWPbsZ6QRegAOROmi75mOmfizdo-Dmbc9antk7GtZGSBDLD0OH403gRdIHmDPirrxlmWEkEq_H7Urg-GNxrgpFevdudVmK8TceHtcLqcIxifgYPii2Q4VL3mFt2nuD5uo8WNVcMvQMqBREU4sVDNasyFrOhqHDiNTRirPF-USvAP3u",
+  "facebook": "https://www.facebook.com/bonsaimash",
+  "instagram": "https://www.instagram.com/bonsaimash/",
+  "postsPerPage": 10,
+  "nav": [
+    { "label": "Explore bonsai", "url": "/category/plants/" },
+    { "label": "Tree care", "url": "/category/care/" },
+    { "label": "Tools & essentials", "url": "/category/tools/" },
+    { "label": "Journal", "url": "/journal/" },
+    { "label": "About us", "url": "/about/" }
+  ]
+}

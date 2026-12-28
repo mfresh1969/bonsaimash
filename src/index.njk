@@ -1,0 +1,48 @@
+---
+layout: layouts/base.njk
+title: Home
+metaTitle: Bonsai Mash - Caring for your Bonsai Tree
+description: Bonsai Mash is a small but beautiful resource for people with an interest in Bonsai Trees and the art of caring for them
+---
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <h1>Small trees and a lifelong fascination.</h1>
+      <p class="lead">Friendly, honest guidance on growing, shaping and simply enjoying bonsai, whether you are choosing your first tree or your fortieth.</p>
+      <a class="btn" href="#bm-start">Find your starting point</a>
+    </div>
+    <div class="hero-note">
+      <p>Bonsai (noun): Meaning: Bonsai is an ancient Japanese horticultural art form that involves cultivating miniature trees or shrubs, mimicking the shape and scale of full-sized trees.</p>
+      <p>The word is derived from the Japanese “bon” (tray or pot) and “sai” (plant). Pronunciation: /bɒnˈsaɪ/ (bon-sigh)</p>
+    </div>
+  </div>
+</section>
+<section class="start" id="bm-start">
+  <div class="wrap">
+    <h2 class="section-title">A little curiosity goes a long way.</h2>
+    <p class="section-intro">Six good questions to begin with. Pick the one that is on your mind.</p>
+    <div class="tiles">
+      <a href="/journal/"><p class="kicker">Who</p><h3>The people behind the trees</h3></a>
+      <a href="/category/plants/"><p class="kicker">What</p><h3>Find your kind of bonsai</h3></a>
+      <a href="/category/conditions/"><p class="kicker">Where</p><h3>The right place to grow</h3></a>
+      <a href="/category/mindfulness/"><p class="kicker">Why</p><h3>More than a miniature tree</h3></a>
+      <a href="/category/care/"><p class="kicker">When</p><h3>Work with the seasons</h3></a>
+      <a href="/category/watering/"><p class="kicker">How</p><h3>Care with confidence</h3></a>
+    </div>
+  </div>
+</section>
+<section class="articles">
+  <div class="wrap">
+    <div class="head-row"><h2 class="section-title">Grow your understanding.</h2><a href="/journal/">View all articles →</a></div>
+    <div class="cards">
+      {% for post in collections.posts | limit(3) %}{% include "card.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="care">
+  <div class="wrap care-inner">
+    <h2>Good care starts with good understanding.</h2>
+    <div><p>Watering, light, soil and a little patience. Get to know what your tree needs.</p><a class="btn btn-accent" href="/category/care/">Explore tree care</a></div>
+  </div>
+</section>
+{% include "newsletter.njk" %}
