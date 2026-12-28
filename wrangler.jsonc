@@ -14,11 +14,10 @@
   "vars": {
     "CANONICAL_HOST": "bonsaimash.com"
   },
-  // GO LIVE: uncomment once the Cloudflare zone is active (steps in README.md).
-  // "routes": [
-  //   { "pattern": "bonsaimash.com", "custom_domain": true },
-  //   { "pattern": "www.bonsaimash.com", "custom_domain": true }
-  // ],
+  "routes": [
+    { "pattern": "bonsaimash.com", "custom_domain": true },
+    { "pattern": "www.bonsaimash.com", "custom_domain": true }
+  ],
   "workers_dev": true,
   "observability": { "enabled": true }
 }

@@ -26,11 +26,6 @@ npm start            # 11ty only, http://localhost:8080
 npm run preview      # 11ty + Worker, http://localhost:8787
 ```
 
-## Go live
+## Status
 
-DNS is prepared in the MediaFresh Cloudflare account. Email stays with Krystal: keep the MX, SPF, DKIM, `mail` and `webmail` records.
-
-1. Change the nameservers to lauryn.ns.cloudflare.com and miguel.ns.cloudflare.com, and wait for the zone to be active.
-2. Delete the old website records: A `bonsaimash.com` and CNAME `www`.
-3. Uncomment `routes` in `wrangler.jsonc` and push.
-4. Turn on Always Use HTTPS, then check pages, redirects, mail DNS, the newsletter form and Fathom.
+Live on Cloudflare since 28 December 2026. DNS is in the MediaFresh Cloudflare account. Email stays with Krystal: keep the MX, SPF, DKIM, Brevo, `mail` and `webmail` records, and the Krystal package.
